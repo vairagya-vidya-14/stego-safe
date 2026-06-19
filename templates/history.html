@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="text-center mb-3">Your Encryption/Decryption History</h3>
+<table class="table table-striped">
+  <thead><tr><th>Action</th><th>Filename</th><th>Date</th></tr></thead>
+  <tbody>
+    {% for item in history %}
+    <tr>
+      <td>{{ item[0] }}</td>
+      <td>{{ item[1] }}</td>
+      <td>{{ item[2] }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3" class="text-center">No history found</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

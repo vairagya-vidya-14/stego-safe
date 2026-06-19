@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="text-center mb-4 text-success">Decrypt Message from AVI Video</h3>
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card bg-transparent border-light shadow-lg p-4 rounded-4">
+      <form method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label">Upload Encrypted AVI Video</label>
+          <input type="file" name="video" class="form-control" accept=".avi" required>
+        </div>
+        <button class="btn btn-success w-100">Decrypt</button>
+      </form>
+
+      {% if message %}
+      <div class="mt-4">
+        <h5 class="text-warning">Hidden Message:</h5>
+        <textarea class="form-control" rows="5" readonly>{{ message }}</textarea>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="text-center mb-4 text-info">🎵 Audio Steganography (LSB)</h3>
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card bg-transparent border-light shadow-lg p-4 rounded-4">
+      <h5 class="text-center text-light mb-3">Encrypt Message into Audio</h5>
+      <form method="POST" enctype="multipart/form-data" action="{{ url_for('audio_steg') }}">
+        <div class="mb-3">
+          <label class="form-label">Upload Audio (WAV)</label>
+          <input type="file" name="audio" class="form-control" accept="audio/wav" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Secret Message</label>
+          <textarea name="message" class="form-control" rows="3" required></textarea>
+        </div>
+        <button class="btn btn-primary w-100">Encrypt & Download</button>
+      </form>
+    </div>
+
+    <div class="card bg-transparent border-light shadow-lg p-4 rounded-4 mt-4">
+      <h5 class="text-center text-light mb-3">Decrypt Message from Audio</h5>
+      <form method="POST" enctype="multipart/form-data" action="{{ url_for('audio_steg_decrypt') }}">
+        <div class="mb-3">
+          <label class="form-label">Upload Encrypted Audio</label>
+          <input type="file" name="audio" class="form-control" accept="audio/wav" required>
+        </div>
+        <button class="btn btn-success w-100">Decrypt</button>
+      </form>
+
+      {% if message %}
+      <div class="alert alert-info mt-3">
+        <strong>Decrypted Message:</strong> {{ message }}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

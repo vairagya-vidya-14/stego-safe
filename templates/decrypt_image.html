@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="text-center mb-3">Decrypt Message from Image</h3>
+<form method="POST" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label>Upload Encrypted Image (PNG)</label>
+    <input type="file" name="image" class="form-control" accept="image/png" required>
+  </div>
+  <button class="btn btn-success w-100">Decrypt</button>
+</form>
+
+{% if message %}
+<div class="alert alert-info mt-3">
+  <strong>Decrypted Message:</strong> {{ message }}
+</div>
+{% endif %}
+{% endblock %}

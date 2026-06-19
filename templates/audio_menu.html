@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center mt-5">
+    <h2 class="mb-4 text-info">🎵 Audio Steganography</h2>
+    <div class="d-flex justify-content-center gap-4 flex-wrap">
+        <a href="{{ url_for('audio_encrypt') }}" class="btn btn-primary btn-lg">
+            Encrypt Audio
+        </a>
+        <a href="{{ url_for('audio_decrypt') }}" class="btn btn-success btn-lg">
+            Decrypt Audio
+        </a>
+    </div>
+</div>
+{% endblock %}

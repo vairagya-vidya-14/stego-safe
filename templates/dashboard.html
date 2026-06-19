@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-5 text-info">Steganography Dashboard</h2>
+
+<p class="lead mb-4 text-center">
+“Every frame, every beat, every pixel — holds a secret.”
+</p>
+
+
+<!-- FIXED BANNER BACKGROUND -->
+<div class="banner-bg mb-5">
+  <div class="banner-content text-center">
+    <h2 class="text-white">Secure Steganography Platform</h2>
+    <p class="text-white">Hide your secrets safely in images, audio, and video.</p>
+  </div>
+</div>
+
+<!-- WEBSITE INFO CONTAINER -->
+
+<div class="row mb-5">
+
+<div class="col-12">
+<div class="feature-card welcome-card">
+
+<h3>🔐 Welcome to the Secure Steganography Platform</h3>
+
+<p>
+This website allows users to securely hide and retrieve confidential
+messages inside digital media files such as images, videos, and audio.
+Using steganography techniques, secret data can be embedded into pixels,
+video frames, or audio signals without changing their visible appearance.
+</p>
+
+<p>
+Our platform provides encryption and decryption tools that enable
+safe communication and protect sensitive information from unauthorized
+access.
+</p>
+
+<p>
+Create an account or log in to begin hiding your messages securely
+using modern steganography technology.
+</p>
+
+<div class="mt-3">
+
+<a href="{{ url_for('login') }}" class="btn btn-light me-3">
+Login
+</a>
+
+<a href="{{ url_for('register') }}" class="btn btn-outline-light">
+Register
+</a>
+
+</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- IMAGE / VIDEO / AUDIO MODULES -->
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="feature-card image-card">
+<h3>🖼 Image Steganography</h3>
+<p>
+Hide secret messages inside images using pixel manipulation.
+Encrypt and decrypt hidden text securely.
+</p>
+
+<a href="{{ url_for('image_steg') }}" class="btn btn-light mt-3">
+Open Image Module
+</a>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="feature-card video-card">
+<h3>🎞 Video Steganography</h3>
+<p>
+Embed confidential messages inside video frames
+without affecting playback quality.
+</p>
+
+<a href="{{ url_for('video_steg') }}" class="btn btn-light mt-3">
+Open Video Module
+</a>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="feature-card audio-card">
+<h3>🎵 Audio Steganography</h3>
+<p>
+Hide sensitive data inside WAV audio files
+using signal-based steganography techniques.
+</p>
+
+<a href="{{ url_for('audio_steg') }}" class="btn btn-light mt-3">
+Open Audio Module
+</a>
+</div>
+</div>
+
+</div>
+
+{% endblock %}  i want above the welcome content

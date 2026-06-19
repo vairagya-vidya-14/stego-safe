@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="text-center mb-3">Encrypt Message into Image</h3>
+<form method="POST" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label>Upload Image (PNG)</label>
+    <input type="file" name="image" class="form-control" accept="image/png" required>
+  </div>
+  <div class="mb-3">
+    <label>Secret Message</label>
+    <textarea name="message" class="form-control" required></textarea>
+  </div>
+  <button class="btn btn-primary w-100">Encrypt & Download</button>
+</form>
+{% endblock %}

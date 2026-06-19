@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+
+          <h3 class="text-center text-info mb-4">👤 My Profile</h3>
+
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, msg in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show">
+                  {{ msg }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+          <form method="POST">
+
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input type="text" class="form-control" name="username" value="{{ user[0] }}" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email (readonly)</label>
+              <input type="email" class="form-control" value="{{ user[1] }}" readonly>
+            </div>
+            <div class="mb-3">
+            
+              <input type="text" name="phone" value="{{ user[3] }}" class="form-control">
+            </div>
+              <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="text" class="form-control" name="password" value="{{ user[2] }}" required>
+            </div>
+
+            <div class="d-grid">
+              <button class="btn btn-info btn-lg">Update Profile</button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}
